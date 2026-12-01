@@ -1,0 +1,262 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import GamePlayArena from '@/components/vue/GamePlayArena.vue'
+import ScreenshotGallery from '@/components/vue/ScreenshotGallery.vue'
+import WorkQrButton from '@/components/vue/WorkQrButton.vue'
+import { works, WORK_STATUS, WORK_TYPE, type WorkItem } from '@/data/works'
+import { getPostsByWorkSlug, estimateReadingTime, formatDateShort } from '@/utils/blog'
+
+export function getStaticPaths() {
+  return works.map((work) => ({
+    params: { slug: work.slug },
+    props: { work }
+  }))
+}
+
+interface Props {
+  work: WorkItem
+}
+
+const { work } = Astro.props
+const typeMeta = WORK_TYPE[work.type]
+const st = WORK_STATUS[work.status]
+const devlogs = await getPostsByWorkSlug(work.slug)
+---
+
+<BaseLayout title={work.title} description={work.tagline} ogImage={work.cover}>
+  <div class="mx-auto max-w-6xl px-6 py-10 sm:py-14 lg:px-8">
+    <!-- Quiet Breadcrumb -->
+    <div class="mb-8 flex items-center justify-between text-sm text-[var(--u-text-2)]">
+      <a href="/works" class="transition-colors duration-150 hover:text-[var(--u-text)]">
+        ← 全部作品
+      </a>
+      <a
+        href={`/works?type=${work.type}`}
+        class="text-xs text-[var(--u-text-3)] transition-colors duration-150 hover:text-[var(--u-text)]"
+      >
+        <span class="font-mono tabular-nums">{work.catalogNo}</span> · {typeMeta.label}
+      </a>
+    </div>
+
+    <!-- Work Hero Card -->
+    <section class="u-card overflow-hidden rounded-2xl p-3 sm:p-4">
+      <div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+        <div class="aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#161513] lg:col-span-7">
+          <img src={work.cover} alt={work.title} class="h-full w-full object-cover" />
+        </div>
+
+        <div class="flex flex-col justify-between p-2 sm:p-4 lg:col-span-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--u-text-3)]">
+              {st.isLive && <span class="h-1.5 w-1.5 rounded-full bg-[var(--u-accent)]" />}
+              <span>{typeMeta.label}</span>
+              <span>·</span>
+              <span>{st.label}</span>
+              <span>·</span>
+              <span class="font-mono tabular-nums">{work.version}</span>
+            </div>
+
+            <h1 class="mt-3 font-display-serif text-3xl font-medium text-[var(--u-text)] sm:text-4xl">
+              {work.title}
+            </h1>
+
+            <p class="mt-3 text-sm leading-relaxed text-[var(--u-text-2)] sm:text-[15px]">
+              {work.tagline}
+            </p>
+
+            <!-- Quiet Progress Bar for In-Dev works -->
+            {work.status === 'in-dev' && (
+              <div class="mt-5">
+                <div class="mb-1.5 flex items-center justify-between font-mono text-xs tabular-nums text-[var(--u-text-3)]">
+                  <span>开发完成度</span>
+                  <span class="text-[var(--u-text)]">{work.progress}%</span>
+                </div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-[var(--u-raised)]">
+                  <div
+                    class="h-full rounded-full bg-[var(--u-accent)]"
+                    style={`width: ${work.progress}%;`}
+                  />
+                </div>
+              </div>
+            )}
+
+            <div class="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[var(--u-text-3)]">
+              <span>平台：{work.platforms.join(' / ')}</span>
+              <span>分类：{work.categories.join(' · ')}</span>
+            </div>
+          </div>
+
+          <!-- Tailored Actions -->
+          <div class="mt-7 flex flex-wrap items-center gap-2.5 border-t border-[var(--u-line)] pt-5">
+            {work.playable && (
+              <a href="#play-arena" class="u-btn-accent">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 3 20 12 6 21 6 3" />
+                </svg>
+                在线试玩
+              </a>
+            )}
+
+            {work.miniprogram && (
+              <WorkQrButton client:load miniprogram={work.miniprogram} label="微信扫码体验" />
+            )}
+
+            {work.downloads.map((dl) => (
+              <a
+                href={dl.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={dl.primary ? 'u-btn-primary h-10 px-4 text-sm' : 'u-btn-secondary h-10 px-4 text-sm'}
+              >
+                {dl.label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Web Playable Arena -->
+    {work.playable && (
+      <div class="mt-14">
+        <div class="mb-4 flex items-baseline justify-between">
+          <h2 class="text-xl font-medium text-[var(--u-text)]">在线试玩</h2>
+          <span class="font-mono text-xs text-[var(--u-text-3)]">HTML5 Canvas</span>
+        </div>
+        <GamePlayArena
+          client:visible
+          title={work.title}
+          cover={work.cover}
+          playable={work.playable}
+        />
+      </div>
+    )}
+
+    <!-- Details & Sidebar -->
+    <section class="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="space-y-10 lg:col-span-8">
+        <div>
+          <h2 class="text-xl font-medium text-[var(--u-text)]">作品介绍</h2>
+          <div class="mt-4 space-y-4 text-[15px] leading-[1.8] text-[var(--u-text-2)]">
+            {work.description.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-medium text-[var(--u-text)]">核心亮点</h3>
+          <ul class="mt-4 divide-y divide-[var(--u-line)] border-y border-[var(--u-line)]">
+            {work.highlights.map((item) => (
+              <li class="flex items-start gap-3 py-4 text-sm leading-relaxed text-[var(--u-text-2)]">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--u-accent)]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sidebar: Mini-program QR + Quiet Specs -->
+      <aside class="space-y-6 lg:col-span-4">
+        {work.miniprogram && (
+          <div class="u-card rounded-2xl p-6 text-center">
+            <p class="text-xs text-[var(--u-text-3)]">微信小程序</p>
+            <h3 class="mt-1 text-base font-medium text-[var(--u-text)]">微信扫码体验</h3>
+            <div class="mx-auto mt-4 flex h-44 w-44 items-center justify-center rounded-xl border border-[var(--u-line)] bg-white p-2.5">
+              <img
+                src={work.miniprogram.qrImage}
+                alt={`${work.miniprogram.appName} 小程序码`}
+                class="h-full w-full object-contain"
+              />
+            </div>
+            <p class="mt-3 text-xs leading-relaxed text-[var(--u-text-2)]">
+              {work.miniprogram.tip || '打开微信扫一扫即可体验。'}
+            </p>
+          </div>
+        )}
+
+        <div class="u-card rounded-2xl p-6">
+          <h3 class="text-sm font-medium text-[var(--u-text)]">规格信息</h3>
+          <dl class="mt-4 divide-y divide-[var(--u-line)] text-sm">
+            <div class="flex justify-between gap-4 py-3">
+              <dt class="text-[var(--u-text-3)]">类型</dt>
+              <dd class="text-right text-[var(--u-text)]">{typeMeta.label}</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-3">
+              <dt class="text-[var(--u-text-3)]">技术栈</dt>
+              <dd class="text-right text-[var(--u-text)]">{work.specs.stack}</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-3">
+              <dt class="text-[var(--u-text-3)]">开发语言</dt>
+              <dd class="text-right font-mono text-xs text-[var(--u-text)]">{work.specs.language}</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-3">
+              <dt class="text-[var(--u-text-3)]">{work.specs.scopeLabel}</dt>
+              <dd class="text-right text-[var(--u-text)]">{work.specs.scopeValue}</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-3">
+              <dt class="text-[var(--u-text-3)]">发布状态</dt>
+              <dd class="text-right text-[var(--u-text)]">{work.specs.release}</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-3">
+              <dt class="text-[var(--u-text-3)]">支持平台</dt>
+              <dd class="text-right text-[var(--u-text)]">{work.platforms.join(' / ')}</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    {work.screenshots.length > 0 && (
+      <section class="mt-16">
+        <div class="mb-5 flex items-baseline justify-between">
+          <h2 class="text-xl font-medium text-[var(--u-text)]">画面与截图</h2>
+          <span class="text-xs text-[var(--u-text-3)]">点击查看大图</span>
+        </div>
+        <ScreenshotGallery client:visible screenshots={work.screenshots} />
+      </section>
+    )}
+
+    <!-- Linked Devlogs & Articles -->
+    <section class="mt-16 border-t border-[var(--u-line)] pt-12">
+      <div class="mb-6 flex items-baseline justify-between gap-4">
+        <h2 class="text-xl font-medium text-[var(--u-text)]">《{work.title}》相关手记</h2>
+        <a
+          href={`/blog?work=${work.slug}`}
+          class="text-sm text-[var(--u-text-2)] transition-colors duration-150 hover:text-[var(--u-text)]"
+        >
+          在博客中查看 →
+        </a>
+      </div>
+
+      {devlogs.length > 0 ? (
+        <div class="divide-y divide-[var(--u-line)] border-y border-[var(--u-line)]">
+          {devlogs.map((post) => (
+            <a
+              href={`/blog/${post.id}`}
+              class="group grid grid-cols-1 items-baseline gap-2 px-2 py-4 transition-colors duration-150 hover:bg-[var(--u-card)] sm:grid-cols-[100px_1fr_auto] sm:gap-6"
+            >
+              <time class="font-mono text-xs tabular-nums text-[var(--u-text-3)]">
+                {formatDateShort(post.data.date)}
+              </time>
+              <span class="text-[15px] font-medium text-[var(--u-text)] transition-colors duration-150 group-hover:text-[var(--u-accent)]">
+                {post.data.title}
+              </span>
+              <span class="font-mono text-xs tabular-nums text-[var(--u-text-3)]">
+                {estimateReadingTime(post.body || '')} min
+              </span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="text-sm text-[var(--u-text-3)]">
+          暂无关联手记。在任意博客 Markdown 的 Frontmatter 中添加
+          <code class="mx-1 rounded bg-[var(--u-raised)] px-1.5 py-0.5 font-mono text-xs text-[var(--u-text)]">
+            work: "{work.slug}"
+          </code>
+          即可自动显示在此处。
+        </p>
+      )}
+    </section>
+  </div>
+</BaseLayout>

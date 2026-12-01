@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import BlogExplorer, { type SearchablePost } from '@/components/vue/BlogExplorer.vue'
+import { getWorkBySlug } from '@/data/works'
+import { getPublishedPosts, getPostWorkSlug, estimateReadingTime, formatDateShort, stripMarkdown } from '@/utils/blog'
+
+const allPosts = await getPublishedPosts()
+
+const searchablePosts: SearchablePost[] = allPosts.map((post) => {
+  const workSlug = getPostWorkSlug(post)
+  const linkedWork = workSlug ? getWorkBySlug(workSlug) : null
+  const plainText = stripMarkdown(post.body || '')
+  return {
+    slug: post.id,
+    title: post.data.title,
+    dateLabel: formatDateShort(post.data.date),
+    category: post.data.category,
+    tags: post.data.tags,
+    excerpt: post.data.excerpt || `${plainText.slice(0, 120)}…`,
+    readingTime: estimateReadingTime(post.body || ''),
+    plainText,
+    work: linkedWork ? { slug: linkedWork.slug, title: linkedWork.title } : null
+  }
+})
+---
+
+<BaseLayout
+  title="博客与手记"
+  description="记录独立游戏开发日志、App 与小程序产品复盘、客户端技术实践以及工具链笔记。"
+>
+  <div class="mx-auto max-w-4xl px-6 py-14 sm:py-16 lg:px-8">
+    <header class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <h1 class="font-display-serif text-3xl font-medium text-[var(--u-text)] sm:text-4xl">
+          博客与手记
+        </h1>
+        <p class="mt-3 max-w-xl text-base leading-relaxed text-[var(--u-text-2)]">
+          所有文章由本地 Markdown 自动构建，支持全文关键词检索、按分类与标签筛选，以及按关联作品查阅开发日志。
+        </p>
+      </div>
+
+      <a
+        href="/rss.xml"
+        class="self-start font-mono text-xs text-[var(--u-text-2)] underline underline-offset-4 transition-colors duration-150 hover:text-[var(--u-accent)] sm:self-auto"
+      >
+        RSS 订阅 ↗
+      </a>
+    </header>
+
+    <BlogExplorer client:load posts={searchablePosts} />
+  </div>
+</BaseLayout>

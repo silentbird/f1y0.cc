@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#0F172A"/>
+  <!-- Blueprint grid -->
+  <g stroke="#1E3A8A" stroke-width="1" opacity="0.4">
+    <path d="M0 100 H1200 M0 200 H1200 M0 300 H1200 M0 400 H1200 M0 500 H1200 M0 600 H1200"/>
+    <path d="M120 0 V750 M240 0 V750 M360 0 V750 M480 0 V750 M600 0 V750 M720 0 V750 M840 0 V750 M960 0 V750 M1080 0 V750"/>
+  </g>
+  <!-- Interlocking gears diagram -->
+  <g transform="translate(380 340)" fill="none">
+    <circle r="115" stroke="#60A5FA" stroke-width="14" stroke-dasharray="18 12"/>
+    <circle r="76" stroke="#93C5FD" stroke-width="2"/>
+    <circle r="22" fill="#2563EB"/>
+    <text x="-48" y="155" font-family="ui-monospace, monospace" font-size="15" fill="#93C5FD">GEAR A · +1.0x</text>
+  </g>
+  <g transform="translate(615 340)" fill="none">
+    <circle r="115" stroke="#F59E0B" stroke-width="14" stroke-dasharray="18 12"/>
+    <circle r="76" stroke="#FDE68A" stroke-width="2"/>
+    <circle r="22" fill="#F59E0B"/>
+    <text x="-56" y="155" font-family="ui-monospace, monospace" font-size="15" fill="#FDE68A">GEAR B · REWIND</text>
+  </g>
+  <g transform="translate(830 340)" fill="none">
+    <circle r="88" stroke="#34D399" stroke-width="12" stroke-dasharray="14 10"/>
+    <circle r="54" stroke="#6EE7B7" stroke-width="2"/>
+    <circle r="16" fill="#10B981"/>
+    <text x="-46" y="155" font-family="ui-monospace, monospace" font-size="15" fill="#6EE7B7">DOOR LOCK</text>
+  </g>
+  <!-- Timeline scrubber bar -->
+  <rect x="120" y="570" width="960" height="84" rx="14" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+  <text x="155" y="604" font-family="ui-monospace, monospace" font-size="14" fill="#94A3B8">LOCAL REWIND SNAPSHOT BUFFER (60 FRAMES / 6.0s)</text>
+  <rect x="155" y="622" width="890" height="12" rx="6" fill="#0F172A"/>
+  <rect x="155" y="622" width="610" height="12" rx="6" fill="#F59E0B"/>
+  <circle cx="765" cy="628" r="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
+</svg>

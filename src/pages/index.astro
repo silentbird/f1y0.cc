@@ -1,0 +1,122 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import HomeWorksDeck from '@/components/vue/HomeWorksDeck.vue'
+import { siteConfig } from '@/data/site'
+import { works, getWorkBySlug } from '@/data/works'
+import { getPublishedPosts, getPostWorkSlug, estimateReadingTime, formatDateShort } from '@/utils/blog'
+
+const allPosts = await getPublishedPosts()
+const latestPosts = allPosts.slice(0, 4)
+---
+
+<BaseLayout
+  title={siteConfig.title}
+  description={siteConfig.description}
+  headerOverScene={true}
+>
+  <!-- Full-Bleed Scene Hero (Rich visual on right, calm headline space on left, seamless fade to page bg) -->
+  <section class="relative overflow-hidden bg-[#161513] text-[#efe9de]">
+    <img
+      src="/images/art/hero-scene.jpg"
+      alt="独立开发者的暮色工作室书桌与悬浮轨道模型"
+      fetchpriority="high"
+      class="pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
+    />
+    <!-- Dual veil: quiet reading space on left + seamless edge blend into current theme bg at bottom -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background: linear-gradient(90deg, rgba(22,21,19,0.95) 0%, rgba(22,21,19,0.84) 50%, rgba(22,21,19,0.24) 82%, rgba(22,21,19,0.08) 100%), linear-gradient(180deg, rgba(22,21,19,0.38) 0%, rgba(22,21,19,0) 24%, rgba(22,21,19,0) 68%, var(--u-bg) 100%);"
+    />
+
+    <div class="u-enter relative z-10 mx-auto max-w-6xl px-6 pt-32 pb-28 sm:pt-40 sm:pb-32 lg:px-8">
+      <div class="max-w-xl">
+        <h1
+          class="font-display-serif text-4xl font-medium leading-[1.15] tracking-[-0.02em] text-[#f6f1e7] sm:text-5xl lg:text-[54px]"
+        >
+          {siteConfig.heroHeadlineLine1}<br />{siteConfig.heroHeadlineLine2}
+        </h1>
+
+        <p class="mt-5 max-w-[38ch] text-base leading-[1.75] text-[#efe9de]/80">
+          {siteConfig.heroLead}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="/works"
+            class="inline-flex h-11 items-center gap-2 rounded-[10px] bg-[#efe9de] px-5 text-sm font-medium text-[#161513] transition-opacity duration-150 hover:opacity-90"
+          >
+            <span>探索作品</span>
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+          <a
+            href="/blog"
+            class="inline-flex h-11 items-center rounded-[10px] border border-[#efe9de]/22 bg-[#161513]/45 px-5 text-sm font-medium text-[#efe9de] backdrop-blur-sm transition-colors duration-150 hover:bg-[#efe9de]/12"
+          >
+            阅读博客与手记
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rising Featured Works Deck overlapping Hero bottom edge -->
+  <div class="relative z-20 mx-auto -mt-14 max-w-6xl px-6 lg:px-8">
+    <HomeWorksDeck client:load allWorks={works} />
+  </div>
+
+  <!-- Quiet Editorial Blog & Devlog List -->
+  <section class="mx-auto mt-20 max-w-6xl px-6 lg:px-8">
+    <div class="mb-6 flex items-baseline justify-between gap-4">
+      <h2 class="text-xl font-medium text-[var(--u-text)]">近期开发手记</h2>
+      <a
+        href="/blog"
+        class="text-sm text-[var(--u-text-2)] transition-colors duration-150 hover:text-[var(--u-text)]"
+      >
+        全部 {allPosts.length} 篇文章 →
+      </a>
+    </div>
+
+    <div class="divide-y divide-[var(--u-line)] border-y border-[var(--u-line)]">
+      {
+        latestPosts.map((post) => {
+          const workSlug = getPostWorkSlug(post)
+          const linkedWork = workSlug ? getWorkBySlug(workSlug) : null
+          const minutes = estimateReadingTime(post.body || '')
+          return (
+            <a
+              href={`/blog/${post.id}`}
+              class="group grid grid-cols-1 items-baseline gap-2 px-2 py-4 transition-colors duration-150 hover:bg-[var(--u-card)] sm:grid-cols-[100px_1fr_auto] sm:gap-6"
+            >
+              <time class="font-mono text-xs tabular-nums text-[var(--u-text-3)]">
+                {formatDateShort(post.data.date)}
+              </time>
+              <span class="text-[15px] font-medium text-[var(--u-text)] transition-colors duration-150 group-hover:text-[var(--u-accent)]">
+                {post.data.title}
+              </span>
+              <span class="flex items-center gap-3 text-xs text-[var(--u-text-3)]">
+                {linkedWork ? (
+                  <span class="border-b border-[var(--u-line-strong)] pb-px text-[var(--u-text-2)]">
+                    {linkedWork.title}
+                  </span>
+                ) : (
+                  <span>{post.data.category}</span>
+                )}
+                <span class="font-mono tabular-nums">{minutes} min</span>
+              </span>
+            </a>
+          )
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>

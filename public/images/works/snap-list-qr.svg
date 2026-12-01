@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280">
+  <rect width="280" height="280" rx="28" fill="#FFFFFF"/>
+  <!-- Stylized WeChat Mini-Program Sun Code Placeholder -->
+  <g transform="translate(140 140)">
+    <circle r="112" fill="none" stroke="#0F172A" stroke-width="8" stroke-dasharray="14 8 6 8"/>
+    <circle r="94" fill="none" stroke="#0F172A" stroke-width="6" stroke-dasharray="8 10 16 8"/>
+    <circle r="76" fill="none" stroke="#0F172A" stroke-width="7" stroke-dasharray="12 6 6 12"/>
+    <circle r="58" fill="none" stroke="#0F172A" stroke-width="6" stroke-dasharray="6 8 10 6"/>
+    <!-- Three corner finder eyes -->
+    <g transform="translate(-54 -54)">
+      <circle r="18" fill="#FFFFFF"/>
+      <circle r="14" fill="none" stroke="#0F172A" stroke-width="5"/>
+      <circle r="5" fill="#0F172A"/>
+    </g>
+    <g transform="translate(54 -54)">
+      <circle r="18" fill="#FFFFFF"/>
+      <circle r="14" fill="none" stroke="#0F172A" stroke-width="5"/>
+      <circle r="5" fill="#0F172A"/>
+    </g>
+    <g transform="translate(-54 54)">
+      <circle r="18" fill="#FFFFFF"/>
+      <circle r="14" fill="none" stroke="#0F172A" stroke-width="5"/>
+      <circle r="5" fill="#0F172A"/>
+    </g>
+    <!-- Center brand badge -->
+    <circle r="38" fill="#FFFFFF"/>
+    <circle r="32" fill="#10B981"/>
+    <text y="6" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="800" fill="#FFFFFF">MINI</text>
+  </g>
+</svg>

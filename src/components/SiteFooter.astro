@@ -1,0 +1,38 @@
+---
+import { siteConfig } from '@/data/site'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="mt-24 border-t border-[var(--u-line)]">
+  <div class="mx-auto max-w-6xl px-6 py-12 lg:px-8">
+    <div class="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
+      <div class="flex items-center gap-3 text-sm text-[var(--u-text-3)]">
+        <span class="inline-flex items-center gap-2 font-medium text-[var(--u-text)]">
+          <span class="h-2 w-2 rounded-[2px] bg-[var(--u-accent)]"></span>
+          {siteConfig.brand}
+        </span>
+        <span>·</span>
+        <span class="font-mono text-xs tabular-nums">© {year}</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-sm text-[var(--u-text-2)]">
+        <a href="/" class="transition-colors duration-150 hover:text-[var(--u-text)]">首页</a>
+        <a href="/works" class="transition-colors duration-150 hover:text-[var(--u-text)]">作品</a>
+        <a href="/blog" class="transition-colors duration-150 hover:text-[var(--u-text)]">博客</a>
+        <a href="/about" class="transition-colors duration-150 hover:text-[var(--u-text)]">关于</a>
+        <a href="/rss.xml" class="font-mono text-xs transition-colors duration-150 hover:text-[var(--u-accent)]">
+          RSS
+        </a>
+        <a
+          href={siteConfig.author.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors duration-150 hover:text-[var(--u-text)]"
+        >
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

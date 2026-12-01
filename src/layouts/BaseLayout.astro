@@ -1,0 +1,68 @@
+---
+import '@/styles/global.css'
+import SiteHeader from '@/components/SiteHeader.astro'
+import SiteFooter from '@/components/SiteFooter.astro'
+import { siteConfig } from '@/data/site'
+
+interface Props {
+  title?: string
+  description?: string
+  ogImage?: string
+  headerOverScene?: boolean
+}
+
+const {
+  title = siteConfig.title,
+  description = siteConfig.description,
+  ogImage = '/images/art/hero-scene.jpg',
+  headerOverScene = false
+} = Astro.props
+
+const fullTitle = title === siteConfig.title ? title : `${title} — ${siteConfig.brand}`
+const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url)
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title={siteConfig.title} href="/rss.xml" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(ogImage, siteConfig.url)} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Default to Warm Studio Paper (Light); respect explicit user dark preference -->
+    <script is:inline>
+      ;(function () {
+        const stored = localStorage.getItem('theme')
+        if (stored === 'dark') {
+          document.documentElement.classList.add('dark')
+        } else {
+          document.documentElement.classList.remove('dark')
+        }
+      })()
+    </script>
+  </head>
+  <body class="relative flex min-h-screen flex-col">
+    <SiteHeader overScene={headerOverScene} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

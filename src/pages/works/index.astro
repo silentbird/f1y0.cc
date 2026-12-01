@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import WorksArchive from '@/components/vue/WorksArchive.vue'
+import { works } from '@/data/works'
+import { getPublishedPosts, getPostWorkSlug } from '@/utils/blog'
+
+const allPosts = await getPublishedPosts()
+const devlogCounts: Record<string, number> = {}
+for (const post of allPosts) {
+  const workSlug = getPostWorkSlug(post)
+  if (workSlug) {
+    devlogCounts[workSlug] = (devlogCounts[workSlug] || 0) + 1
+  }
+}
+---
+
+<BaseLayout
+  title="作品"
+  description="F1Y0 的独立游戏、跨端 App 与微信小程序作品集，游戏支持浏览器在线试玩，小程序支持扫码体验。"
+>
+  <div class="mx-auto max-w-6xl px-6 py-14 sm:py-16 lg:px-8">
+    <header class="mb-10 max-w-2xl">
+      <h1 class="font-display-serif text-3xl font-medium text-[var(--u-text)] sm:text-4xl">
+        作品
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-[var(--u-text-2)]">
+        收录我打造的独立游戏、跨端 App 与微信小程序。游戏支持在线试玩，App 提供多端下载，小程序可扫码直接体验。
+      </p>
+    </header>
+
+    <WorksArchive client:load works={works} devlogCounts={devlogCounts} />
+  </div>
+</BaseLayout>

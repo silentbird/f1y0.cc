@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#0F172A"/>
+  <text x="90" y="108" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#F8FAFC">本地专注热力图与周报</text>
+  <text x="90" y="142" font-family="ui-monospace, monospace" font-size="14" fill="#64748B">LOCAL-FIRST SQLITE · ZERO TELEMETRY · MARKDOWN EXPORT</text>
+  <!-- Heatmap card -->
+  <rect x="90" y="185" width="1020" height="250" rx="20" fill="#151E2E" stroke="#263348" stroke-width="2"/>
+  <g transform="translate(135 230)">
+    <g fill="#1E293B">
+      <rect x="0" y="0" width="28" height="28" rx="6"/><rect x="38" y="0" width="28" height="28" rx="6" fill="#1D4ED8"/>
+      <rect x="76" y="0" width="28" height="28" rx="6" fill="#2563EB"/><rect x="114" y="0" width="28" height="28" rx="6" fill="#3B82F6"/>
+      <rect x="152" y="0" width="28" height="28" rx="6" fill="#60A5FA"/><rect x="190" y="0" width="28" height="28" rx="6" fill="#2563EB"/>
+      <rect x="228" y="0" width="28" height="28" rx="6"/><rect x="266" y="0" width="28" height="28" rx="6" fill="#1D4ED8"/>
+      <rect x="304" y="0" width="28" height="28" rx="6" fill="#3B82F6"/><rect x="342" y="0" width="28" height="28" rx="6" fill="#60A5FA"/>
+      <rect x="380" y="0" width="28" height="28" rx="6" fill="#3B82F6"/><rect x="418" y="0" width="28" height="28" rx="6" fill="#1D4ED8"/>
+      <rect x="456" y="0" width="28" height="28" rx="6" fill="#2563EB"/><rect x="494" y="0" width="28" height="28" rx="6" fill="#60A5FA"/>
+      <rect x="532" y="0" width="28" height="28" rx="6" fill="#3B82F6"/><rect x="570" y="0" width="28" height="28" rx="6"/>
+      <rect x="608" y="0" width="28" height="28" rx="6" fill="#2563EB"/><rect x="646" y="0" width="28" height="28" rx="6" fill="#60A5FA"/>
+      <rect x="684" y="0" width="28" height="28" rx="6" fill="#3B82F6"/><rect x="722" y="0" width="28" height="28" rx="6" fill="#2563EB"/>
+      <rect x="760" y="0" width="28" height="28" rx="6" fill="#60A5FA"/><rect x="798" y="0" width="28" height="28" rx="6" fill="#3B82F6"/>
+      <rect x="836" y="0" width="28" height="28" rx="6" fill="#1D4ED8"/><rect x="874" y="0" width="28" height="28" rx="6" fill="#60A5FA"/>
+    </g>
+    <g transform="translate(0 42)" fill="#1E293B">
+      <rect x="0" y="0" width="28" height="28" rx="6" fill="#2563EB"/><rect x="38" y="0" width="28" height="28" rx="6" fill="#60A5FA"/>
+      <rect x="76" y="0" width="28" height="28" rx="6" fill="#1D4ED8"/><rect x="114" y="0" width="28" height="28" rx="6"/>
+      <rect x="152" y="0" width="28" height="28" rx="6" fill="#2563EB"/><rect x="190" y="0" width="28" height="28" rx="6" fill="#60A5FA"/>
+      <rect x="228" y="0" width="28" height="28" rx="6" fill="#3B82F6"/><rect x="266" y="0" width="28" height="28" rx="6" fill="#60A5FA"/>
+      <rect x="304" y="0" width="28" height="28" rx="6" fill="#1D4ED8"/><rect x="342" y="0" width="28" height="28" rx="6" fill="#2563EB"/>
+      <rect x="380" y="0" width="28" height="28" rx="6" fill="#60A5FA"/><rect x="418" y="0" width="28" height="28" rx="6" fill="#3B82F6"/>
+      <rect x="456" y="0" width="28" height="28" rx="6"/><rect x="494" y="0" width="28" height="28" rx="6" fill="#2563EB"/>
+      <rect x="532" y="0" width="28" height="28" rx="6" fill="#60A5FA"/><rect x="570" y="0" width="28" height="28" rx="6" fill="#3B82F6"/>
+      <rect x="608" y="0" width="28" height="28" rx="6" fill="#1D4ED8"/><rect x="646" y="0" width="28" height="28" rx="6" fill="#2563EB"/>
+      <rect x="684" y="0" width="28" height="28" rx="6" fill="#60A5FA"/><rect x="722" y="0" width="28" height="28" rx="6"/>
+      <rect x="760" y="0" width="28" height="28" rx="6" fill="#3B82F6"/><rect x="798" y="0" width="28" height="28" rx="6" fill="#60A5FA"/>
+      <rect x="836" y="0" width="28" height="28" rx="6" fill="#2563EB"/><rect x="874" y="0" width="28" height="28" rx="6" fill="#3B82F6"/>
+    </g>
+    <g transform="translate(0 84)" fill="#1E293B">
+      <rect x="0" y="0" width="28" height="28" rx="6" fill="#1D4ED8"/><rect x="38" y="0" width="28" height="28" rx="6" fill="#3B82F6"/>
+      <rect x="76" y="0" width="28" height="28" rx="6" fill="#60A5FA"/><rect x="114" y="0" width="28" height="28" rx="6" fill="#2563EB"/>
+      <rect x="152" y="0" width="28" height="28" rx="6"/><rect x="190" y="0" width="28" height="28" rx="6" fill="#1D4ED8"/>
+      <rect x="228" y="0" width="28" height="28" rx="6" fill="#60A5FA"/><rect x="266" y="0" width="28" height="28" rx="6" fill="#3B82F6"/>
+      <rect x="304" y="0" width="28" height="28" rx="6" fill="#60A5FA"/><rect x="342" y="0" width="28" height="28" rx="6" fill="#1D4ED8"/>
+      <rect x="380" y="0" width="28" height="28" rx="6" fill="#2563EB"/><rect x="418" y="0" width="28" height="28" rx="6"/>
+      <rect x="456" y="0" width="28" height="28" rx="6" fill="#3B82F6"/><rect x="494" y="0" width="28" height="28" rx="6" fill="#60A5FA"/>
+      <rect x="532" y="0" width="28" height="28" rx="6" fill="#2563EB"/><rect x="570" y="0" width="28" height="28" rx="6" fill="#60A5FA"/>
+      <rect x="608" y="0" width="28" height="28" rx="6" fill="#3B82F6"/><rect x="646" y="0" width="28" height="28" rx="6" fill="#1D4ED8"/>
+      <rect x="684" y="0" width="28" height="28" rx="6" fill="#2563EB"/><rect x="722" y="0" width="28" height="28" rx="6" fill="#60A5FA"/>
+      <rect x="760" y="0" width="28" height="28" rx="6" fill="#1D4ED8"/><rect x="798" y="0" width="28" height="28" rx="6" fill="#2563EB"/>
+      <rect x="836" y="0" width="28" height="28" rx="6" fill="#60A5FA"/><rect x="874" y="0" width="28" height="28" rx="6" fill="#3B82F6"/>
+    </g>
+    <text x="0" y="164" font-family="ui-monospace, monospace" font-size="14" fill="#94A3B8">TOTAL THIS MONTH: 68.5 HOURS · 142 POMODOROS · LONGEST STREAK 19 DAYS</text>
+  </g>
+  <!-- Bottom summary boxes -->
+  <rect x="90" y="475" width="320" height="170" rx="18" fill="#151E2E" stroke="#263348" stroke-width="2"/>
+  <text x="122" y="524" font-family="ui-monospace, monospace" font-size="13" fill="#64748B">TODAY FOCUS</text>
+  <text x="122" y="584" font-family="ui-monospace, monospace" font-size="44" font-weight="700" fill="#60A5FA">3.5h</text>
+  <text x="122" y="618" font-family="system-ui, sans-serif" font-size="14" fill="#94A3B8">已完成 7 个番茄钟</text>
+
+  <rect x="440" y="475" width="320" height="170" rx="18" fill="#151E2E" stroke="#263348" stroke-width="2"/>
+  <text x="472" y="524" font-family="ui-monospace, monospace" font-size="13" fill="#64748B">TOP CATEGORY</text>
+  <text x="472" y="582" font-family="system-ui, sans-serif" font-size="36" font-weight="700" fill="#F8FAFC">游戏开发</text>
+  <text x="472" y="618" font-family="system-ui, sans-serif" font-size="14" fill="#94A3B8">占本周专注时长的 62%</text>
+
+  <rect x="790" y="475" width="320" height="170" rx="18" fill="#151E2E" stroke="#263348" stroke-width="2"/>
+  <text x="822" y="524" font-family="ui-monospace, monospace" font-size="13" fill="#64748B">EXPORT</text>
+  <text x="822" y="582" font-family="ui-monospace, monospace" font-size="30" font-weight="700" fill="#34D399">weekly.md</text>
+  <text x="822" y="618" font-family="system-ui, sans-serif" font-size="14" fill="#94A3B8">一键复制 Markdown 周报</text>
+</svg>

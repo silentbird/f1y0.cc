@@ -1,0 +1,225 @@
+---
+import { render } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import TableOfContents from '@/components/vue/TableOfContents.vue'
+import WorkQrButton from '@/components/vue/WorkQrButton.vue'
+import { getWorkBySlug, WORK_STATUS, WORK_TYPE } from '@/data/works'
+import { getPublishedPosts, getPostWorkSlug, estimateReadingTime, formatDateCN, type BlogEntry } from '@/utils/blog'
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts()
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prevPost: posts[index + 1] || null,
+      nextPost: posts[index - 1] || null
+    }
+  }))
+}
+
+interface Props {
+  post: BlogEntry
+  prevPost: BlogEntry | null
+  nextPost: BlogEntry | null
+}
+
+const { post, prevPost, nextPost } = Astro.props
+const { Content, headings } = await render(post)
+const readingTime = estimateReadingTime(post.body || '')
+const workSlug = getPostWorkSlug(post)
+const linkedWork = workSlug ? getWorkBySlug(workSlug) : null
+const linkedStatus = linkedWork ? WORK_STATUS[linkedWork.status] : null
+const linkedType = linkedWork ? WORK_TYPE[linkedWork.type] : null
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.excerpt || post.data.title}
+  ogImage={post.data.cover || linkedWork?.cover}
+>
+  <div class="mx-auto max-w-6xl px-6 py-10 sm:py-14 lg:px-8">
+    <div class="mb-8">
+      <a
+        href="/blog"
+        class="text-sm text-[var(--u-text-2)] transition-colors duration-150 hover:text-[var(--u-text)]"
+      >
+        ← 全部博客
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <!-- Main Article Column -->
+      <article class="min-w-0 lg:col-span-8">
+        <header class="border-b border-[var(--u-line)] pb-7">
+          <div class="flex flex-wrap items-center gap-2.5 text-xs text-[var(--u-text-3)]">
+            <span class="text-[var(--u-text-2)]">{post.data.category}</span>
+            <span>·</span>
+            <time class="font-mono tabular-nums">{formatDateCN(post.data.date)}</time>
+            <span>·</span>
+            <span class="font-mono tabular-nums">约 {readingTime} 分钟阅读</span>
+          </div>
+
+          <h1
+            class="mt-4 font-display-serif text-3xl font-medium leading-[1.22] text-[var(--u-text)] sm:text-4xl"
+          >
+            {post.data.title}
+          </h1>
+
+          {post.data.excerpt && (
+            <p class="mt-4 text-base leading-relaxed text-[var(--u-text-2)]">
+              {post.data.excerpt}
+            </p>
+          )}
+
+          {post.data.tags.length > 0 && (
+            <div class="mt-5 flex flex-wrap gap-3 text-xs text-[var(--u-text-3)]">
+              {post.data.tags.map((tag) => (
+                <a
+                  href={`/blog?tag=${encodeURIComponent(tag)}`}
+                  class="transition-colors duration-150 hover:text-[var(--u-text)]"
+                >
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          )}
+        </header>
+
+        <!-- Quiet Linked Work Callout -->
+        {linkedWork && linkedStatus && linkedType && (
+          <div
+            class="u-card my-7 flex flex-col justify-between gap-4 rounded-2xl p-3 sm:flex-row sm:items-center sm:p-4"
+          >
+            <div class="flex items-center gap-4">
+              <img
+                src={linkedWork.cover}
+                alt={linkedWork.title}
+                class="h-16 w-24 shrink-0 rounded-lg object-cover"
+              />
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--u-text-3)]">
+                  <span class="font-mono tabular-nums">{linkedWork.catalogNo}</span>
+                  <span>·</span>
+                  <span>{linkedType.label}</span>
+                  <span>·</span>
+                  <span>{linkedStatus.label}</span>
+                </div>
+                <p class="mt-1 text-base font-medium text-[var(--u-text)]">
+                  {linkedWork.title}
+                </p>
+                <p class="font-mono text-xs text-[var(--u-text-3)]">
+                  {linkedWork.techStack} · {linkedWork.version}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex shrink-0 items-center gap-2.5">
+              {linkedWork.playable && (
+                <a href={`/works/${linkedWork.slug}#play-arena`} class="u-btn-accent h-9 px-3.5 text-xs">
+                  在线试玩
+                </a>
+              )}
+              {linkedWork.miniprogram && (
+                <WorkQrButton
+                  client:visible
+                  miniprogram={linkedWork.miniprogram}
+                  label="扫码体验"
+                  variant="text"
+                />
+              )}
+              <a
+                href={`/works/${linkedWork.slug}`}
+                class="u-btn-secondary h-9 px-3.5 text-xs"
+              >
+                作品页 →
+              </a>
+            </div>
+          </div>
+        )}
+
+        <!-- Mobile TOC -->
+        <div class="mt-6 lg:hidden">
+          <TableOfContents client:load headings={headings} />
+        </div>
+
+        <!-- Markdown Body -->
+        <div
+          id="article-content"
+          class="article-prose prose mt-8 max-w-none prose-img:rounded-xl prose-img:border prose-img:border-[var(--u-line)]"
+        >
+          <Content />
+        </div>
+
+        <!-- Prev / Next Navigation -->
+        <nav
+          aria-label="上一篇与下一篇"
+          class="mt-14 grid grid-cols-1 gap-4 border-t border-[var(--u-line)] pt-8 sm:grid-cols-2"
+        >
+          {prevPost ? (
+            <a
+              href={`/blog/${prevPost.id}`}
+              class="u-card-interactive rounded-xl p-4"
+            >
+              <span class="text-xs text-[var(--u-text-3)]">← 上一篇</span>
+              <p class="mt-1 text-sm font-medium text-[var(--u-text)]">
+                {prevPost.data.title}
+              </p>
+            </a>
+          ) : (
+            <div />
+          )}
+
+          {nextPost && (
+            <a
+              href={`/blog/${nextPost.id}`}
+              class="u-card-interactive rounded-xl p-4 text-right"
+            >
+              <span class="text-xs text-[var(--u-text-3)]">下一篇 →</span>
+              <p class="mt-1 text-sm font-medium text-[var(--u-text)]">
+                {nextPost.data.title}
+              </p>
+            </a>
+          )}
+        </nav>
+      </article>
+
+      <!-- Desktop Sticky TOC -->
+      <div class="hidden lg:col-span-4 lg:block">
+        <TableOfContents client:load headings={headings} />
+      </div>
+    </div>
+  </div>
+
+  <!-- One-click copy button on Shiki code blocks -->
+  <script is:inline>
+    ;(function () {
+      const container = document.getElementById('article-content')
+      if (!container) return
+      container.querySelectorAll('pre.astro-code').forEach((pre) => {
+        if (pre.parentElement?.classList.contains('code-wrapper')) return
+        const wrapper = document.createElement('div')
+        wrapper.className = 'code-wrapper'
+        pre.parentNode?.insertBefore(wrapper, pre)
+        wrapper.appendChild(pre)
+
+        const btn = document.createElement('button')
+        btn.type = 'button'
+        btn.className = 'code-copy-btn'
+        btn.textContent = '复制'
+        btn.addEventListener('click', async () => {
+          const text = pre.innerText
+          try {
+            await navigator.clipboard.writeText(text)
+            btn.textContent = '已复制'
+            setTimeout(() => (btn.textContent = '复制'), 1600)
+          } catch (_) {
+            btn.textContent = '失败'
+            setTimeout(() => (btn.textContent = '复制'), 1600)
+          }
+        })
+        wrapper.appendChild(btn)
+      })
+    })()
+  </script>
+</BaseLayout>

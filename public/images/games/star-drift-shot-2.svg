@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#0B101B"/>
+  <!-- Afterimage dash path -->
+  <path d="M260 510 C430 470, 560 400, 820 265" fill="none" stroke="#FF5C35" stroke-width="16" stroke-linecap="round" opacity="0.22"/>
+  <path d="M260 510 C430 470, 560 400, 820 265" fill="none" stroke="#FF8A65" stroke-width="4" stroke-dasharray="14 10" stroke-linecap="round"/>
+  <!-- Afterimage ships -->
+  <g transform="translate(390 462) rotate(62)" opacity="0.25"><polygon points="0,-22 16,16 0,9 -16,16" fill="#FF5C35"/></g>
+  <g transform="translate(530 400) rotate(62)" opacity="0.45"><polygon points="0,-22 16,16 0,9 -16,16" fill="#FF7A55"/></g>
+  <g transform="translate(675 332) rotate(62)" opacity="0.7"><polygon points="0,-22 16,16 0,9 -16,16" fill="#FCA5A5"/></g>
+  <g transform="translate(820 265) rotate(62)">
+    <circle r="44" fill="#38BDF8" opacity="0.16"/>
+    <polygon points="0,-24 18,18 0,10 -18,18" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2.5"/>
+  </g>
+  <!-- Bullet stream sliced through -->
+  <g fill="#60A5FA">
+    <circle cx="480" cy="210" r="10"/><circle cx="515" cy="285" r="10"/><circle cx="550" cy="360" r="10"/>
+    <circle cx="585" cy="435" r="10"/><circle cx="620" cy="510" r="10"/><circle cx="655" cy="585" r="10"/>
+  </g>
+  <!-- Golden energy orbs -->
+  <g transform="translate(920 215)">
+    <circle r="28" fill="#F59E0B" opacity="0.2"/>
+    <polygon points="0,-16 16,0 0,16 -16,0" fill="#FDE68A" stroke="#F59E0B" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(310 245)">
+    <circle r="22" fill="#F59E0B" opacity="0.16"/>
+    <polygon points="0,-12 12,0 0,12 -12,0" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+  </g>
+  <!-- Bottom caption bar -->
+  <rect x="44" y="646" width="1112" height="62" rx="12" fill="#131B2E" stroke="#25324C"/>
+  <text x="76" y="683" font-family="ui-monospace, monospace" font-size="16" fill="#E2E8F0">PHASE DASH · 0.22s I-FRAMES · COLLECT STAR CORES TO OVERDRIVE</text>
+</svg>

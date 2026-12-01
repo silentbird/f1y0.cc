@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#0A1A17"/>
+  <text x="90" y="108" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#ECFDF5">海报导出与微信好友协同流程</text>
+  <text x="90" y="142" font-family="ui-monospace, monospace" font-size="14" fill="#6EE7B7">CANVAS POSTER ENGINE · REALTIME WATCH · ZERO LOGIN FRICTION</text>
+  <g transform="translate(90 195)">
+    <rect width="315" height="445" rx="22" fill="#102923" stroke="#1E4D40" stroke-width="2"/>
+    <text x="30" y="54" font-family="ui-monospace, monospace" font-size="13" fill="#34D399">01 // CREATE</text>
+    <text x="30" y="92" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#ECFDF5">三秒建卡</text>
+    <rect x="30" y="128" width="255" height="42" rx="10" fill="#163B32"/>
+    <rect x="30" y="186" width="255" height="42" rx="10" fill="#163B32"/>
+    <rect x="30" y="244" width="190" height="42" rx="10" fill="#163B32"/>
+    <text x="30" y="346" font-family="system-ui, sans-serif" font-size="14" fill="#A7F3D0">支持粘贴多行文本自动拆分为</text>
+    <text x="30" y="372" font-family="system-ui, sans-serif" font-size="14" fill="#A7F3D0">可勾选清单条目。</text>
+  </g>
+  <g transform="translate(442 195)">
+    <rect width="315" height="445" rx="22" fill="#102923" stroke="#10B981" stroke-width="2.5"/>
+    <text x="30" y="54" font-family="ui-monospace, monospace" font-size="13" fill="#34D399">02 // SYNC</text>
+    <text x="30" y="92" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#ECFDF5">群聊实时协作</text>
+    <circle cx="90" cy="210" r="32" fill="#10B981"/>
+    <circle cx="158" cy="210" r="32" fill="#3B82F6"/>
+    <circle cx="226" cy="210" r="32" fill="#F59E0B"/>
+    <text x="30" y="346" font-family="system-ui, sans-serif" font-size="14" fill="#A7F3D0">转发卡片到微信群，好友点开</text>
+    <text x="30" y="372" font-family="system-ui, sans-serif" font-size="14" fill="#A7F3D0">即可认领与勾选，实时同步。</text>
+  </g>
+  <g transform="translate(794 195)">
+    <rect width="315" height="445" rx="22" fill="#102923" stroke="#1E4D40" stroke-width="2"/>
+    <text x="30" y="54" font-family="ui-monospace, monospace" font-size="13" fill="#34D399">03 // POSTER</text>
+    <text x="30" y="92" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#ECFDF5">一键导出长图</text>
+    <rect x="65" y="130" width="185" height="170" rx="14" fill="#ECFDF5"/>
+    <rect x="85" y="152" width="110" height="14" rx="5" fill="#064E3B"/>
+    <rect x="85" y="180" width="145" height="10" rx="4" fill="#A7F3D0"/>
+    <rect x="85" y="202" width="125" height="10" rx="4" fill="#A7F3D0"/>
+    <circle cx="215" cy="264" r="20" fill="#10B981"/>
+    <text x="30" y="346" font-family="system-ui, sans-serif" font-size="14" fill="#A7F3D0">本地 Canvas 渲染高清海报，</text>
+    <text x="30" y="372" font-family="system-ui, sans-serif" font-size="14" fill="#A7F3D0">附带专属小程序码方便传播。</text>
+  </g>
+</svg>

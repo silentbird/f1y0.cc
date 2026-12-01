@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#0B101B"/>
+  <g stroke="#1E293B" stroke-width="1">
+    <path d="M0 125 H1200 M0 250 H1200 M0 375 H1200 M0 500 H1200 M0 625 H1200"/>
+    <path d="M150 0 V750 M300 0 V750 M450 0 V750 M600 0 V750 M750 0 V750 M900 0 V750 M1050 0 V750"/>
+  </g>
+  <!-- Top HUD bar -->
+  <rect x="44" y="34" width="1112" height="58" rx="12" fill="#131B2E" stroke="#25324C"/>
+  <g font-family="ui-monospace, monospace" font-size="16" font-weight="700">
+    <text x="72" y="69" fill="#F8FAFC">SCORE 048,920</text>
+    <text x="480" y="69" fill="#FF7A55">GRAZE ×4.2  [CHAIN 18]</text>
+    <text x="960" y="69" fill="#38BDF8">DASH READY</text>
+  </g>
+  <!-- Graze demonstration zone -->
+  <circle cx="570" cy="390" r="140" fill="#FF5C35" opacity="0.08"/>
+  <circle cx="570" cy="390" r="68" fill="none" stroke="#FF5C35" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <circle cx="570" cy="390" r="14" fill="none" stroke="#38BDF8" stroke-width="2"/>
+  <!-- Meteor skimming graze ring -->
+  <line x1="780" y1="210" x2="626" y2="338" stroke="#93C5FD" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="626" cy="338" r="15" fill="#EFF6FF" stroke="#60A5FA" stroke-width="3"/>
+  <!-- Spark burst at graze point -->
+  <g stroke="#FBBF24" stroke-width="3" stroke-linecap="round">
+    <line x1="608" y1="352" x2="635" y2="375"/>
+    <line x1="600" y1="340" x2="620" y2="305"/>
+    <line x1="590" y1="358" x2="555" y2="330"/>
+  </g>
+  <!-- Ship -->
+  <g transform="translate(570 390) rotate(-35)">
+    <polygon points="0,-24 17,18 0,10 -17,18" fill="#F8FAFC" stroke="#FF5C35" stroke-width="2.5"/>
+  </g>
+  <!-- Callout annotations -->
+  <g font-family="ui-monospace, monospace" font-size="15">
+    <line x1="636" y1="326" x2="770" y2="290" stroke="#FBBF24" stroke-width="1.5"/>
+    <rect x="770" y="264" width="250" height="44" rx="8" fill="#1E293B" stroke="#F59E0B"/>
+    <text x="790" y="291" fill="#FDE68A">+250 GRAZE BONUS</text>
+
+    <line x1="510" y1="425" x2="360" y2="495" stroke="#FF5C35" stroke-width="1.5"/>
+    <rect x="130" y="474" width="230" height="44" rx="8" fill="#1E293B" stroke="#FF5C35"/>
+    <text x="150" y="501" fill="#FCA5A5">GRAZE RING · R=34px</text>
+
+    <line x1="570" y1="406" x2="570" y2="570" stroke="#38BDF8" stroke-width="1.5"/>
+    <rect x="455" y="570" width="230" height="44" rx="8" fill="#1E293B" stroke="#38BDF8"/>
+    <text x="480" y="597" fill="#BAE6FD">CORE HITBOX · R=8px</text>
+  </g>
+</svg>
